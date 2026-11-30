@@ -1,3 +1,19 @@
+# cache: for P#4053
+cache=[[],[]]
+def dfs(idx:int,val:int,length:int):
+    if idx==(length+1)//2:
+        global cache
+        cache[val%2].append(val)
+    else:
+        for x in range(0 if idx else 1,10):
+            newval=val+x*10**(length-idx-1)
+            if length-idx-1!=idx:
+                newval+=x*10**(idx)
+            dfs(idx+1,newval,length)
+for length in range(1,10):
+    dfs(0,0,length)
+
+
 class Solution:
     '''
     4053. Minimum Operations to Make Every Element Palindromic
@@ -15,7 +31,25 @@ class Solution:
     1 <= nums[i] <= 10**9
     '''
     def minOperations(self, nums: list[int]) -> int:
-        pass
+        ops=0
+        for num in nums:
+            n=len(cache[num%2])
+            l=0; r=n-1
+            while l<r:
+                m=(l+r+1)//2
+                if cache[num%2][m]<=num:
+                    l=m
+                else:
+                    r=m-1
+            # either l-th or (l+1)-th
+            if l!=n-1:
+                ops+=min(
+                    num-cache[num%2][l],
+                    cache[num%2][l+1]-num
+                    )//2
+            else:
+                ops+=(num-cache[num%2][l])//2
+        return ops
     '''
     4054. Count Shadow Pairs I
 
