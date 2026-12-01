@@ -60,21 +60,17 @@ class Solution:
     position is strictly increasing.
     '''
     def countGroups(self, position: list[int], speed: list[int], distance: int) -> int:
-        res=0
         n=len(position)
-        inf=10**18
-        position.append(inf)
-        speed.append(inf)
-        prev=[]
-        for i in range(n):
-            diff=position[i+1]-position[i]
-            while prev and prev[-1]>speed[i]:
-                prev.pop()
-                res-=1
-            if diff<=distance or speed[i]>speed[i+1]:
-                continue
-            prev.append(speed[i])
-            res+=1
+        res=1
+        prev_speed=speed[-1]
+        prev_position=position[-1]
+        for i in range(n-2,-1,-1):
+            if speed[i]>prev_speed or prev_position-position[i]<=distance:
+                prev_position=position[i]
+            else:
+                prev_speed=speed[i]
+                prev_position=position[i]
+                res+=1
         return res
     '''
     4046. Minimum Cost Path With At Most K Turns
