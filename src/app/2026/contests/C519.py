@@ -70,4 +70,20 @@ class Solution:
     1 <= nums[i] <= 10**9
     '''
     def shadowPairs(self, nums: list[int]) -> int:
-        pass
+        prev=0
+        length=1
+        n=len(nums)
+        res=0
+        for i in range(1,n):
+            if nums[i]>=nums[i-1]:
+                if nums[i]==nums[i-1]:
+                    prev+=1
+                else:
+                    prev=0
+                res-=prev
+                res+=length
+                length+=1
+            else:
+                prev=0
+                length=1
+        return res
