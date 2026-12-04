@@ -70,20 +70,24 @@ class Solution:
     1 <= nums[i] <= 10**9
     '''
     def shadowPairs(self, nums: list[int]) -> int:
-        prev=0
-        length=1
+        pq=[]
         n=len(nums)
         res=0
-        for i in range(1,n):
-            if nums[i]>=nums[i-1]:
-                if nums[i]==nums[i-1]:
-                    prev+=1
-                else:
-                    prev=0
-                res-=prev
-                res+=length
-                length+=1
-            else:
-                prev=0
-                length=1
+        for i,num in enumerate(nums):
+            heapq.heappush(pq, (-num,-i))
+        prev=n
+        while pq:
+            num,i=heapq.heappop(pq)
+            num,i=-num,-i
+            if i>prev: continue
+            rep=1
+            while pq and -pq[0][0]==num:
+                res+=prev-i-1 
+
+                res-=rep
+                rep+=1
+                num,i=heapq.heappop(pq)
+                num,i=-num,-i
+            res+=prev-i-1
+            prev=i
         return res
