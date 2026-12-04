@@ -1,3 +1,5 @@
+import heapq
+
 # cache: for P#4053
 cache=[[],[]]
 def dfs(idx:int,val:int,length:int):
@@ -74,20 +76,20 @@ class Solution:
         n=len(nums)
         res=0
         for i,num in enumerate(nums):
-            heapq.heappush(pq, (-num,-i))
+            heapq.heappush(pq, (num,-i))
         prev=n
         while pq:
             num,i=heapq.heappop(pq)
-            num,i=-num,-i
+            i=-i
             if i>prev: continue
             rep=1
-            while pq and -pq[0][0]==num:
+            while pq and pq[0][0]==num:
                 res+=prev-i-1 
 
                 res-=rep
                 rep+=1
                 num,i=heapq.heappop(pq)
-                num,i=-num,-i
+                i=-i
             res+=prev-i-1
             prev=i
         return res
