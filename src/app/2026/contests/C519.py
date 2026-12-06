@@ -78,6 +78,7 @@ class Solution:
         for i,num in enumerate(nums):
             heapq.heappush(pq, (num,-i))
         prev=n
+        # instead need IMPLICIT TREAP TREE 
         while pq:
             num,i=heapq.heappop(pq)
             i=-i
