@@ -94,3 +94,24 @@ class Solution:
             res+=prev-i-1
             prev=i
         return res
+    '''
+    4055. Count Shadow Pairs II
+
+    You are given an integer array nums of length n.
+
+    A pair of indices (i, j) is called a shadow pair if all of the following conditions are satisfied:
+    0 <= i < j < n
+    nums[i] < nums[j]
+    There does not exist an index k such that i < k < j and nums[i] < nums[k] < nums[j].
+    Return the total number of shadow pairs.
+
+    Example 1:
+    Input: nums = [3,1,4,2,5]
+    Output: 5
+
+    Constraints:
+    3 <= n == nums.length <= 5 * 10**4
+    1 <= nums[i] <= 10**9
+    '''
+    def shadowPairsII(self, nums: list[int]) -> int:
+        pass
