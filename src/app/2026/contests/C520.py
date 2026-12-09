@@ -21,9 +21,11 @@ class Solution:
     0 <= starti <= endi <= 10**9
     '''
     def countIntersectingIntervals(self, intervals: list[list[int]]) -> int:
-        intervals.sort()
+        intervals.sort(
+            key=lambda interval:interval[::-1]
+        )
         res=0
-        for i,[start,end] in enumerate(intervals):
+        for i,[start,_] in enumerate(intervals):
             l=0; r=i
             while l<r:
                 m=(l+r)//2
