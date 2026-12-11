@@ -54,4 +54,15 @@ class Solution:
     -10**9 <= nums[i] <= 10**9
     '''
     def maxValue(self, nums: list[int]) -> int:
-        pass
+        maximale=[0,0]
+        somme=0
+        minimal=0
+        for i,num in enumerate(nums):
+            somme+=(-num if i%2 else num)
+            if i>0:
+                #car, longueur de minimal doit être even
+                minimal=min(minimal,somme-maximale[i%2])
+            maximale[i%2]=max(
+                maximale[i%2],somme
+            )
+        return somme+2*abs(minimal)
