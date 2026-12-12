@@ -66,3 +66,42 @@ class Solution:
                     maximale[i%2],somme
                 )
         return somme+2*abs(minimal)
+    '''
+    4059. Lexicographically Largest Power Array
+
+    You are given an integer array nums of length n. You may rearrange its elements to form any permutation perm.
+    Define an array power of length 15. For each 0 <= i < 15, power[i] is the largest integer j, where 0 <= j <= n, such that the first j elements of perm all have the (14 - i)th bit set.
+    Bit positions are indexed from right to left, starting with the 0th bit.
+    Return the lexicographically largest possible power array.
+
+    Example 1:
+    Input: nums = [7,5]
+    Output: [0,0,0,0,0,0,0,0,0,0,0,0,2,1,2]
+
+    Constraints:
+    1 <= nums.length <= 5 * 10**4
+    0 <= nums[i] < 2**15
+    '''
+    def largestPower(self, nums: list[int]) -> list[int]:
+        res=[0]*15
+        done=[0]*15
+        
+        def divide_sort(seg:list[int],i:int):
+            if i>=15: return
+            if done[i]:
+                divide_sort(seg,i+1)
+                return 
+            left,right=[],[]
+            for num in seg:
+                if num&(1<<(14-i)):
+                    left.append(num)
+                else:
+                    right.append(num)
+            if left:
+                res[i]+=len(left)
+                divide_sort(left,i+1)
+            if right:
+                done[i]=1
+                divide_sort(right,i+1)
+        divide_sort(nums,0)
+        return res
