@@ -105,3 +105,25 @@ class Solution:
                 divide_sort(right,i+1)
         divide_sort(nums,0)
         return res
+    def largestPower_II(self, nums: list[int]) -> list[int]:
+        res=[0]*15
+        done=[0]*15
+        groups=[nums]
+        for i in range(14,-1,-1):
+            temp=[]
+            for group in groups:
+                if done[i]:
+                    temp.append(group)
+                    continue
+                left,right=[],[]
+                for num in group:
+                    if num&(1<<i): left.append(num)
+                    else: right.append(num)
+                if left:
+                    temp.append(left)
+                    res[14-i]+=len(left)
+                if right:
+                    done[i]=1
+                    temp.append(right)
+            groups=temp
+        return res
