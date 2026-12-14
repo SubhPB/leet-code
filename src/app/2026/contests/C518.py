@@ -95,4 +95,43 @@ class Solution:
     0 <= k < min(m, n)
     '''
     def minCost(self, grid: list[list[int]], k: int) -> int:
-        pass
+        pq=[]
+        m,n=len(grid),len(grid[0])
+        def next(i,j,dr):
+            if dr%2: 
+                nj=j+[1,-1][int(dr==1)]
+                if 0<=nj<n: return (i,nj)
+            else:
+                ni=i+[1,-1][int(dr==2)]
+                if 0<=ni<m: return (ni,j)
+            return (None,None)
+
+        for dr in range(2,4):
+            # à (0,0), seulement le droite et gauche possible {2,3}
+            if next(0,0,dr):
+                heapq.heappush(pq,(grid[0][0], 0,0, 0, dr))
+        inf=10**18
+        dp = [
+           [
+                [
+                   [inf]*(4) for kt in range(k+1)
+                ] for j in range(n)
+           ] for i in range(m)
+        ]
+        while pq:
+            cost,i,j,kt,dr=heapq.heappop(pq)
+            if (i,j)==(m-1,n-1): return cost
+            if cost>dp[i][j][kt][dr]:
+                continue
+
+            for ndr in range(4):
+                ni,nj=next(i,j,dr)
+                if ni is None: continue
+                nkt=k+int(dr!=ndr)
+                if nkt>k: continue
+                temp=cost+grid[ni][nj]
+                if temp<dp[ni][nj][nkt][ndr]:
+                    dp[ni][nj][nkt][ndr]=temp
+                    heapq.heappush(pq,(temp,ni,nj,kt,ndr))
+
+        return -1
