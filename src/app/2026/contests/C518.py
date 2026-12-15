@@ -1,3 +1,4 @@
+import heapq
 class Solution:
     '''
     4044. Count Good Cyclic Rotations
@@ -97,19 +98,14 @@ class Solution:
     def minCost(self, grid: list[list[int]], k: int) -> int:
         pq=[]
         m,n=len(grid),len(grid[0])
-        def next(i,j,dr):
-            if dr%2: 
-                nj=j+[1,-1][int(dr==1)]
-                if 0<=nj<n: return (i,nj)
-            else:
-                ni=i+[1,-1][int(dr==2)]
-                if 0<=ni<m: return (ni,j)
-            return (None,None)
 
-        for dr in range(2,4):
-            # à (0,0), seulement le droite et gauche possible {2,3}
-            if next(0,0,dr):
-                heapq.heappush(pq,(grid[0][0], 0,0, 0, dr))
+        def next(i,j,dr):
+            ni,nj=[(-1,0),(0,1),(1,0),(0,-1)][dr]
+            ni+=i; nj+=j
+            if 0<=ni<m and 0<=nj<n:
+                return (ni,nj)
+            return None
+
         inf=10**18
         dp = [
            [
@@ -118,6 +114,7 @@ class Solution:
                 ] for j in range(n)
            ] for i in range(m)
         ]
+        heapq.heappush(pq,(grid[0][0], 0,0, 0, -1))
         while pq:
             cost,i,j,kt,dr=heapq.heappop(pq)
             if (i,j)==(m-1,n-1): return cost
@@ -125,13 +122,16 @@ class Solution:
                 continue
 
             for ndr in range(4):
-                ni,nj=next(i,j,dr)
-                if ni is None: continue
-                nkt=k+int(dr!=ndr)
+                val=next(i,j,ndr)
+                if val is None: continue
+                ni,nj=val
+                nkt=kt 
+                if dr not in [-1,ndr]:
+                    nkt+=1
                 if nkt>k: continue
                 temp=cost+grid[ni][nj]
                 if temp<dp[ni][nj][nkt][ndr]:
                     dp[ni][nj][nkt][ndr]=temp
-                    heapq.heappush(pq,(temp,ni,nj,kt,ndr))
+                    heapq.heappush(pq,(temp,ni,nj,nkt,ndr))
 
         return -1
