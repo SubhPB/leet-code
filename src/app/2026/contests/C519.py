@@ -72,9 +72,21 @@ class Solution:
     1 <= nums[i] <= 10**9
     '''
     def shadowPairs(self, nums: list[int]) -> int:
-        # Approach1: need IMPLICIT TREAP TREE 
-        # Approach2: bottom-up strategy to split tree with union-find intuition
-        pass
+        n=len(nums)
+        res=0
+        i=0; j=1; x=0
+        while j<n:
+            if nums[j-1]<nums[j]:
+                x=0
+                res+=j-i+1
+            elif nums[j-1]>nums[j]:
+                x=0
+                i=j
+            else:
+                x+=1
+                res-=x
+            j+=1
+        return res
     '''
     4055. Count Shadow Pairs II
 
