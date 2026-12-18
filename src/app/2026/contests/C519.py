@@ -72,20 +72,20 @@ class Solution:
     1 <= nums[i] <= 10**9
     '''
     def shadowPairs(self, nums: list[int]) -> int:
-        n=len(nums)
+        stk=[]
         res=0
-        i=0; j=1; x=0
-        while j<n:
-            if nums[j-1]<nums[j]:
-                x=0
-                res+=j-i+1
-            elif nums[j-1]>nums[j]:
-                x=0
-                i=j
-            else:
-                x+=1
-                res-=x
-            j+=1
+        for num in nums:
+            while stk and stk[-1]>num:
+                stk.pop()
+            l=-1; r=len(stk)-1
+            while l<r:
+                m=(l+r+1)//2
+                if stk[m]<num:
+                    l=m
+                else:
+                    r=m-1
+            res+=l+1
+            stk.append(num)
         return res
     '''
     4055. Count Shadow Pairs II
