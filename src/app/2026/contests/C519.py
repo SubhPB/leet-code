@@ -1,4 +1,4 @@
-import heapq
+from collections import Counter
 
 # cache: for P#4053
 cache=[[],[]]
@@ -72,20 +72,15 @@ class Solution:
     1 <= nums[i] <= 10**9
     '''
     def shadowPairs(self, nums: list[int]) -> int:
-        stk=[]
-        res=0
-        for num in nums:
-            while stk and stk[-1]>num:
-                stk.pop()
-            l=-1; r=len(stk)-1
-            while l<r:
-                m=(l+r+1)//2
-                if stk[m]<num:
-                    l=m
-                else:
-                    r=m-1
-            res+=l+1
-            stk.append(num)
+        res = 0
+        s = []
+        count = Counter()
+        for a in nums:
+            while s and s[-1] > a:
+                count[s.pop()] -= 1
+            res += len(s) - count[a]
+            s.append(a)
+            count[a] += 1
         return res
     '''
     4055. Count Shadow Pairs II
