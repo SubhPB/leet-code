@@ -102,4 +102,11 @@ class Solution:
     1 <= nums[i] <= 10**9
     '''
     def shadowPairsII(self, nums: list[int]) -> int:
-        pass
+        inf=10**18; res=0
+        for i,low in enumerate(nums):
+            ceil=inf
+            for high in nums[i+1:]:
+                if low<high<=ceil:
+                    res+=1
+                    ceil=high
+        return res
