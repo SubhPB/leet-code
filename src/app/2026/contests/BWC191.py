@@ -64,21 +64,37 @@ class Solution:
     1 <= n <= 10**5
     '''
     def minDays(self, n: int) -> int:
-        
-        def bs(score:int):
-            l=1; r=int(math.sqrt(score*2))
-            while l<r:
-                m=(l+r+1)//2
-                if m*(m+1)<=score*2:
-                    l=m
-                else:
-                    r=m-1
-            return l   
-        
-        res=-1
-        while n: #expception!!! 
-            days=bs(n)
-            n-=(days*(days+1))//2
-            res+=days+1
+        inf=10**18
+        dp=[0]+[inf]*n
+        val=1;days=1
+        while val<=n:
+            dp[val]=days
+            for i in range(
+                val+1,
+                min(n,2*val)+1
+            ):
+                dp[i]=min(
+                    dp[i],dp[i-val]+days+1
+                )
+            days+=1
+            val+=days
+        return dp[n]
+    '''
+    4051. Count Subarrays with Distant Sums
 
-        return res
+    You are given an integer array nums and two integers goal and k.
+    A subarray nums[i..j] is considered distant if the absolute difference between its sum and goal is at least k.
+    Return the number of distant subarrays.
+
+    Example 1:
+    Input: nums = [1,2,1], goal = 4, k = 1
+    Output: 5
+
+    Constraints:
+    1 <= nums.length <= 10**5
+    -10**9 <= nums[i] <= 10**9
+    -10**9 <= goal <= 10**9
+    0 <= k <= 10**9
+    '''
+    def distantSubarrays(self, nums: list[int], goal: int, k: int) -> int:
+        pass
