@@ -97,4 +97,13 @@ class Solution:
     0 <= k <= 10**9
     '''
     def distantSubarrays(self, nums: list[int], goal: int, k: int) -> int:
-        pass
+        n=len(nums)
+        for i in range(1,n):
+            nums[i]+=nums[i-1]
+        cnt=0 # cnt of subarrays where |subsum-goal|<k
+        def merge(low,mid,high):
+            pass
+        def mergeSort(low,high):
+            pass
+        total=(n*(n+1))//2
+        return total - cnt
