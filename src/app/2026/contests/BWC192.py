@@ -53,3 +53,52 @@ class Solution:
                     if not (x-2*nums[j])%k:
                         return l
         return 0
+    '''
+    4064. Longest Subarray Divisible by K with At Most One Negation II
+
+    You are given an integer array nums and an integer k.
+    A subarray is valid if its sum is divisible by k, or can become divisible by k by negating one element within that subarray.
+    Negating an element means replacing its value x with -x.
+    Return the length of the longest valid subarray. If no valid subarray exists, return 0.
+
+    Example 1:
+    Input: nums = [4,1,2], k = 3
+    Output: 3
+
+    Explanation:
+    The sum of the entire array is 7, and 7 % 3 = 1, so it is not divisible by k = 3.
+    Negating nums[2] = 2 changes the sum to 4 + 1 − 2 = 3, which is divisible by k.
+    Therefore, the entire array is a valid subarray, giving a length of 3.
+
+    Constraints:
+    1 <= nums.length <= 10**5​​​​​​​
+    -105 <= nums[i] <= 10**5
+    1 <= k <= 3000
+    '''
+    def longestSubarrayII(self, nums: list[int], k: int) -> int:
+        n=len(nums)
+        left={}
+        left[0]=-1
+        right={}
+        right[0]=n
+        res=0
+
+        y=0
+        for i in range(n-1,-1,-1):
+            y=(nums[i]+y)%k
+            if (k-y)%k in right: # ans with no negation
+                res=max(res,right[(k-y)%k]-i)
+            if y not in right:
+                right[y]=i
+        if not y: return n
+        x=0
+        for i,num in enumerate(nums):
+            ny=(y-(2*nums[i])%k)%k # negating nums[i]
+            for j in left:
+                r=right.get((ny-j)%k,0)
+                if i<r: 
+                    res=max(res,r-j-1)   
+            x=(x+num)%k
+            if x not in left:
+                left[x]=i
+        return res
