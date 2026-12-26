@@ -83,19 +83,21 @@ class Solution:
         right[0]=n
         res=0
 
-        y=0
+        y=0; total=0
         for i in range(n-1,-1,-1):
             y=(nums[i]+y)%k
             if (k-y)%k in right: # ans with no negation
                 res=max(res,right[(k-y)%k]-i)
             if y not in right:
                 right[y]=i
+            total+=nums[i]
         if not y: return n
         x=0
         for i,num in enumerate(nums):
-            ny=(y-(2*nums[i])%k)%k # negating nums[i]
+            ny=(total-2*nums[i])%k
             for j in left:
-                r=right.get((ny-j)%k,0)
+                val=(k+ny-j)%k
+                r=right.get(val,0)
                 if i<r: 
                     res=max(res,r-j-1)   
             x=(x+num)%k
