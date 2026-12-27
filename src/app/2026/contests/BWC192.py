@@ -83,24 +83,26 @@ class Solution:
         right[0]=n
         res=0
 
-        y=0; total=0
-        for i in range(n-1,-1,-1):
-            y=(nums[i]+y)%k
-            if (k-y)%k in right: # ans with no negation
-                res=max(res,right[(k-y)%k]-i)
-            if y not in right:
-                right[y]=i
-            total+=nums[i]
-        if not y: return n
-        x=0
+        total=0
         for i,num in enumerate(nums):
-            ny=(total-2*nums[i])%k
-            for j in left:
-                val=(k+ny-j)%k
-                r=right.get(val,0)
-                if i<r: 
-                    res=max(res,r-j-1)   
-            x=(x+num)%k
-            if x not in left:
-                left[x]=i
+            total+=num
+            if total%k in left:
+                res=max(res,i-left[total%k])
+            if total%k not in left:
+                left[total%k]=i
+        
+        r_total=0
+        for i in range(n-1,-1,-1):
+            temp=(total-2*nums[i])%k
+            for r_mod in right:
+                l_mod=(temp-r_mod)%k
+                j=left.get(l_mod,n)
+                if j<i:
+                    res=max(
+                        res,right[r_mod]-j-1
+                    )
+            r_total+=nums[i]
+            if r_total%k not in right:
+                right[r_total%k]=i
+            
         return res
