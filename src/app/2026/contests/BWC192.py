@@ -75,34 +75,51 @@ class Solution:
     -105 <= nums[i] <= 10**5
     1 <= k <= 3000
     '''
-    def longestSubarrayII(self, nums: list[int], k: int) -> int:
-        n=len(nums)
-        left={}
-        left[0]=-1
-        right={}
-        right[0]=n
-        res=0
+    def longestSubarray(self, nums: list[int], k: int) -> int:
+        n = len(nums)
 
-        total=0
-        for i,num in enumerate(nums):
-            total+=num
-            if total%k in left:
-                res=max(res,i-left[total%k])
-            if total%k not in left:
-                left[total%k]=i
-        
-        r_total=0
-        for i in range(n-1,-1,-1):
-            temp=(total-2*nums[i])%k
-            for r_mod in right:
-                l_mod=(temp-r_mod)%k
-                j=left.get(l_mod,n)
-                if j<i:
-                    res=max(
-                        res,right[r_mod]-j-1
-                    )
-            r_total+=nums[i]
-            if r_total%k not in right:
-                right[r_total%k]=i
-            
+        left = [n] * k
+        left[0] = -1
+
+        res = 0
+        total = 0
+
+        # Your original prefix sum approach
+        for i, num in enumerate(nums):
+            total = (total + num) % k
+
+            if left[total] == n:
+                left[total] = i
+            else:
+                res = max(res, i - left[total])
+
+        right = [(0, n)]
+        seen = {0}
+
+        # Number of right remainders already processed
+        # for each possible value of temp
+        done = [0] * k
+
+        r_total = 0
+
+        for i in range(n - 1, -1, -1):
+            temp = (total - 2 * nums[i]) % k
+
+            # Only process newly discovered remainders
+            for r_mod, end in right[done[temp]:]:
+                l_mod = (temp - r_mod) % k
+                j = left[l_mod]
+
+                if j < i:
+                    res = max(res, end - j - 1)
+
+            # Remember our progress
+            done[temp] = len(right)
+
+            r_total = (r_total + nums[i]) % k
+
+            if r_total not in seen:
+                seen.add(r_total)
+                right.append((r_total, i))
+
         return res
