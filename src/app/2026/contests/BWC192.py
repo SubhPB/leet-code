@@ -84,7 +84,6 @@ class Solution:
         res = 0
         total = 0
 
-        # Your original prefix sum approach
         for i, num in enumerate(nums):
             total = (total + num) % k
 
@@ -96,16 +95,12 @@ class Solution:
         right = [(0, n)]
         seen = {0}
 
-        # Number of right remainders already processed
-        # for each possible value of temp
         done = [0] * k
-
         r_total = 0
 
         for i in range(n - 1, -1, -1):
             temp = (total - 2 * nums[i]) % k
 
-            # Only process newly discovered remainders
             for r_mod, end in right[done[temp]:]:
                 l_mod = (temp - r_mod) % k
                 j = left[l_mod]
@@ -113,9 +108,7 @@ class Solution:
                 if j < i:
                     res = max(res, end - j - 1)
 
-            # Remember our progress
             done[temp] = len(right)
-
             r_total = (r_total + nums[i]) % k
 
             if r_total not in seen:
