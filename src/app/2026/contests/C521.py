@@ -1,21 +1,19 @@
 class Solution:
     '''
-    4062. Transform Array Using Pair Operations
+    4066. Maximum Equal Adjacent Pairs After at Most One Replacement
 
-    You are given two integer arrays source and target.
-    In one operation, you may choose two distinct indices i and j in source, along with any integer delta. Then update source as follows:
-    source[i] = source[i] + source[j] - delta
-    source[j] = delta
-    Return true if it is possible to make source equal to target after performing the operation any (including zero) number of times. Otherwise, return false.
+    You are given a 1-indexed integer array nums.
+    You can choose two distinct values x and y and perform the following operation at most once:
+    Replace every occurrence of x in nums with y.
+    Return the maximum possible number of pairs of adjacent elements that are equal after performing the operation.
 
     Example 1:
-    Input: source = [1,2,3], target = [0,2,4]
-    Output: true
-    
+    Input: nums = [1,2,3,2]
+    Output: 2
+
     Constraints:
-    2 <= source.length == target.length <= 10**5
-    -109 <= source[i], target[i] <= 10**9
+    2 <= nums.length <= 10**5
+    1 <= nums[i] <= 10**9
     '''
-    def canTransform(self, source: list[int], target: list[int]) -> bool:
-        return sum(source)==sum(target)
-    
+    def maxEqualAdjacentPairs(self, nums: list[int]) -> int:
+        pass
