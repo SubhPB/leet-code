@@ -42,17 +42,17 @@ class Solution:
     '''
     def longestSubarray(self, nums: list[int], k: int) -> int:
         n=len(nums)
-        pfx=[0]*(n+1)
-        for i in range(1,n+1):
-            pfx[i]+=pfx[i-1]+nums[i-1]
-        for l in range(n,0,-1):
-            for i in range(n-l+1):
-                x=pfx[i+l]-pfx[i]
-                if not x%k: return l
-                for j in range(i,i+l):
-                    if not (x-2*nums[j])%k:
-                        return l
-        return 0
+        best=0
+        for l in range(n):
+            if n-l<=best:
+                break
+            total,prev=0,set()
+            for r in range(l,n):
+                total+=nums[r]
+                prev.add(2*nums[r]%k)
+                if total%k ==0 or  total%k in prev:
+                    best=max(best,r-l+1)
+        return best
     '''
     4064. Longest Subarray Divisible by K with At Most One Negation II
 
