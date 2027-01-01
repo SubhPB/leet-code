@@ -16,4 +16,23 @@ class Solution:
     1 <= nums[i] <= 10**9
     '''
     def maxEqualAdjacentPairs(self, nums: list[int]) -> int:
-        pass
+        dt={}
+        temp=0
+        n=len(nums)
+        for i in range(1,n):
+            key=(nums[i-1],nums[i])
+            if key not in dt: dt[(nums[i-1],nums[i])]=0
+            dt[key]+=1
+            if nums[i-1]==nums[i]:
+                temp+=1
+        res=temp    
+        for i in range(1,n):
+            num1,num2=nums[i-1],nums[i]
+            if num1!=num2:
+                res=max(
+                    res,
+                    temp
+                    +dt.get((num1,num2),0)
+                    +dt.get((num2,num1),0)
+                )
+        return res
